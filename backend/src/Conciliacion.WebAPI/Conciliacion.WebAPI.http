@@ -1,0 +1,6 @@
+@Conciliacion.WebAPI_HostAddress = http://localhost:5279
+
+GET {{Conciliacion.WebAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

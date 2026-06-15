@@ -1,0 +1,52 @@
+name: Backend CI
+
+on:
+  push:
+    branches: [main, develop]
+    paths:
+      - 'backend/**'
+      - '.github/workflows/backend-ci.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'backend/**'
+
+jobs:
+  build-test-lint:
+    name: Build · Test · Lint
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore backend/Conciliacion.sln
+
+      - name: Build
+        run: dotnet build backend/Conciliacion.sln --no-restore --configuration Release
+
+      - name: Run tests with coverage
+        run: |
+          dotnet test backend/Conciliacion.sln \
+            --no-build \
+            --configuration Release \
+            --collect:"XPlat Code Coverage" \
+            --results-directory backend/TestResults \
+            --verbosity normal
+        env:
+          JWT_KEY: ci-secret-key-for-testing-only-32c!
+
+      - name: Check code format
+        run: dotnet format backend/Conciliacion.sln --verify-no-changes
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-test-results
+          path: backend/TestResults

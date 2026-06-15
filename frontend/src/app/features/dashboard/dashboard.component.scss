@@ -1,0 +1,56 @@
+.toolbar-sticky { position: sticky; top: 0; z-index: 100; }
+.spacer { flex: 1; }
+.toolbar-info { margin: 0 8px; font-size: 0.85rem; }
+.estado-chip { padding: 2px 8px; border-radius: 4px; color: #fff; font-weight: 500; }
+
+.filtros-bar {
+  display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px;
+  background: #fff; border-bottom: 1px solid #e0e0e0;
+}
+.filtro-field { min-width: 140px; }
+
+.kpis-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px; padding: 16px;
+  @media (max-width: 900px) { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 480px) { grid-template-columns: 1fr; }
+}
+.kpi-card {
+  cursor: pointer; text-align: center; transition: box-shadow 0.2s;
+  &:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.18); }
+}
+.kpi-valor { font-size: 2.2rem; font-weight: 700; }
+.kpi-label { font-size: 0.85rem; color: #666; }
+.kpi-verde .kpi-valor { color: #2e7d32; }
+.kpi-rojo .kpi-valor { color: #c62828; }
+.kpi-amarillo .kpi-valor { color: #f57f17; }
+
+.graficas-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px; padding: 0 16px 16px;
+  @media (max-width: 900px) { grid-template-columns: 1fr; }
+}
+.grafica-card canvas { max-height: 260px; }
+
+.tabla-card { margin: 0 16px 16px; }
+.table-responsive { overflow-x: auto; }
+.tabla-cuentas { width: 100%; }
+.fila-diferencia { background: #fff8e1; }
+.tabla-partidas { width: 100%; margin-top: 8px; }
+
+.detalle-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.4);
+  display: flex; justify-content: flex-end; z-index: 200;
+}
+.detalle-panel {
+  width: 520px; height: 100%; overflow-y: auto; border-radius: 0;
+  @media (max-width: 600px) { width: 100%; }
+}
+.detalle-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 8px 16px; padding: 12px 0;
+}
+.incidentes-list { padding-left: 20px; line-height: 1.8; }
+.sin-datos { color: #666; margin: 16px 0; }

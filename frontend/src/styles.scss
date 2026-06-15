@@ -1,0 +1,76 @@
+html,
+body {
+  height: 100%;
+  margin: 0;
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+  background-color: #f5f5f5;
+}
+
+/* Semáforo por estado de conciliación */
+.estado-conciliada {
+  background-color: #4caf50 !important;
+  color: white !important;
+}
+
+.estado-parcial {
+  background-color: #ff9800 !important;
+  color: white !important;
+}
+
+.estado-no-conciliada {
+  background-color: #f44336 !important;
+  color: white !important;
+}
+
+/* Severidades */
+.severidad-critica {
+  color: #b71c1c;
+  font-weight: 600;
+}
+
+.severidad-alta {
+  color: #e53935;
+}
+
+.severidad-media {
+  color: #fb8c00;
+}
+
+.severidad-baja {
+  color: #43a047;
+}
+
+/* Tabla responsive */
+.mat-mdc-table {
+  width: 100%;
+}
+
+.tabla-container {
+  overflow-x: auto;
+}
+
+/* KPI cards */
+.kpi-card {
+  cursor: pointer;
+  transition: box-shadow 0.2s;
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
+  }
+}
+
+/* Chips de estado en tabla */
+.chip-conciliada {
+  background-color: #e8f5e9 !important;
+  color: #2e7d32 !important;
+}
+
+.chip-parcial {
+  background-color: #fff3e0 !important;
+  color: #e65100 !important;
+}
+
+.chip-no-conciliada {
+  background-color: #ffebee !important;
+  color: #c62828 !important;
+}

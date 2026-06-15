@@ -1,0 +1,29 @@
+# .NET
+backend/bin/
+backend/obj/
+backend/src/**/bin/
+backend/src/**/obj/
+backend/tests/**/bin/
+backend/tests/**/obj/
+*.user
+*.suo
+.vs/
+
+# Test coverage
+TestResults/
+coverage/
+*.opencover.xml
+
+# Angular
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# Env/secrets
+*.env
+appsettings.Production.json
+appsettings.Staging.json
+
+# OS
+.DS_Store
+Thumbs.db

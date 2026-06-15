@@ -1,0 +1,418 @@
+{
+  "metadata": {
+    "versionEstructura": "1.0.0",
+    "sistemaOrigen": "IBS-IBM-i",
+    "proceso": "CONCILIACION_GLBLN",
+    "ambiente": "QA",
+    "charset": "UTF-8"
+  },
+  "ejecucion": {
+    "idEjecucion": "20260519_140000_002",
+    "fechaProceso": "2026-05-19",
+    "fechaHoraInicio": "2026-05-19T14:00:00",
+    "fechaHoraFin": "2026-05-19T14:05:18",
+    "usuario": "USRFIN01",
+    "programa": "GLRPT001",
+    "libreria": "TALLERLIB",
+    "estadoEjecucion": "FINALIZADO"
+  },
+  "contexto": {
+    "banco": "01",
+    "sucursal": "001",
+    "moneda": "USD",
+    "periodo": {
+      "anio": 2026,
+      "mes": 5,
+      "fechaCorte": "2026-05-19"
+    },
+    "rangoCuentas": {
+      "desde": "11000000",
+      "hasta": "19999999"
+    }
+  },
+  "cuentas": [
+    {
+      "cuentaMayor": {
+        "codigoBanco": "01",
+        "codigoSucursal": "001",
+        "codigoMoneda": "USD",
+        "cuentaContable": "11010101",
+        "descripcionCuenta": "CAJA GENERAL",
+        "naturaleza": "DEUDORA",
+        "nivelCuenta": 4,
+        "centroCosto": "CC001"
+      },
+      "saldos": {
+        "saldoInicial": 120000.00,
+        "debitosPeriodo": 40000.00,
+        "creditosPeriodo": 35000.00,
+        "saldoFinalCalculado": 125000.00,
+        "saldoFinalFuente": 125000.50,
+        "saldoFinalConciliado": 125000.00
+      },
+      "resumenMovimientos": {
+        "cantidadMovimientos": 98,
+        "primerMovimiento": "2026-05-01T08:12:10",
+        "ultimoMovimiento": "2026-05-19T11:58:44"
+      },
+      "partidasConciliatorias": [
+        {
+          "idPartida": "PC-0001",
+          "tipo": "TRANSITO",
+          "subtipo": "DEPOSITO_NO_APLICADO",
+          "referencia": "DEP-884771",
+          "fechaPartida": "2026-05-19",
+          "monto": 500.50,
+          "signo": "DEBITO",
+          "estado": "PENDIENTE",
+          "origen": "TTRAN",
+          "observacion": "Pendiente de aplicacion en mayor"
+        }
+      ],
+      "diferencias": {
+        "diferenciaNeta": 0.50,
+        "diferenciaAbsoluta": 0.50,
+        "toleranciaPermitida": 1.00,
+        "excedeTolerancia": false,
+        "motivoPrincipal": "Partida en transito"
+      },
+      "estadoConciliacion": {
+        "codigo": "PARCIAL",
+        "descripcion": "Conciliada con partidas pendientes",
+        "severidad": "MEDIA",
+        "requiereRevision": true
+      },
+      "trazabilidad": {
+        "hashCuenta": "a734f9f5cbbf6b5d9f5d7a60b",
+        "registrosFuente": { "glbln": 1, "trans": 98, "trdsc": 7, "ttran": 10 }
+      }
+    },
+    {
+      "cuentaMayor": {
+        "codigoBanco": "01",
+        "codigoSucursal": "001",
+        "codigoMoneda": "USD",
+        "cuentaContable": "11010200",
+        "descripcionCuenta": "CAJA SUCURSAL NORTE",
+        "naturaleza": "DEUDORA",
+        "nivelCuenta": 4,
+        "centroCosto": "CC002"
+      },
+      "saldos": {
+        "saldoInicial": 98000.00,
+        "debitosPeriodo": 12000.00,
+        "creditosPeriodo": 12000.00,
+        "saldoFinalCalculado": 98000.00,
+        "saldoFinalFuente": 98000.00,
+        "saldoFinalConciliado": 98000.00
+      },
+      "resumenMovimientos": {
+        "cantidadMovimientos": 45,
+        "primerMovimiento": "2026-05-01T09:00:00",
+        "ultimoMovimiento": "2026-05-19T10:30:00"
+      },
+      "partidasConciliatorias": [],
+      "diferencias": {
+        "diferenciaNeta": 0.00,
+        "diferenciaAbsoluta": 0.00,
+        "toleranciaPermitida": 1.00,
+        "excedeTolerancia": false,
+        "motivoPrincipal": ""
+      },
+      "estadoConciliacion": {
+        "codigo": "CONCILIADA",
+        "descripcion": "Cuenta conciliada sin diferencias",
+        "severidad": "BAJA",
+        "requiereRevision": false
+      },
+      "trazabilidad": {
+        "hashCuenta": "b821e1f3dcc94a2e8f3c5b91d",
+        "registrosFuente": { "glbln": 1, "trans": 45, "trdsc": 3, "ttran": 8 }
+      }
+    },
+    {
+      "cuentaMayor": {
+        "codigoBanco": "01",
+        "codigoSucursal": "001",
+        "codigoMoneda": "USD",
+        "cuentaContable": "11020101",
+        "descripcionCuenta": "BANCOS CUENTA CORRIENTE",
+        "naturaleza": "DEUDORA",
+        "nivelCuenta": 4,
+        "centroCosto": "CC001"
+      },
+      "saldos": {
+        "saldoInicial": 850000.00,
+        "debitosPeriodo": 320000.00,
+        "creditosPeriodo": 295000.00,
+        "saldoFinalCalculado": 875000.00,
+        "saldoFinalFuente": 878250.75,
+        "saldoFinalConciliado": 875000.00
+      },
+      "resumenMovimientos": {
+        "cantidadMovimientos": 312,
+        "primerMovimiento": "2026-05-01T07:00:00",
+        "ultimoMovimiento": "2026-05-19T17:45:22"
+      },
+      "partidasConciliatorias": [
+        {
+          "idPartida": "PC-0010",
+          "tipo": "AJUSTE",
+          "subtipo": "COMISION_BANCARIA",
+          "referencia": "COM-2026-05",
+          "fechaPartida": "2026-05-15",
+          "monto": 1200.00,
+          "signo": "CREDITO",
+          "estado": "PENDIENTE",
+          "origen": "TRANS",
+          "observacion": "Comision bancaria no registrada"
+        },
+        {
+          "idPartida": "PC-0011",
+          "tipo": "TRANSITO",
+          "subtipo": "CHEQUE_NO_COBRADO",
+          "referencia": "CHQ-00441",
+          "fechaPartida": "2026-05-18",
+          "monto": 2050.75,
+          "signo": "DEBITO",
+          "estado": "PENDIENTE",
+          "origen": "TTRAN",
+          "observacion": "Cheque emitido pendiente de cobro"
+        }
+      ],
+      "diferencias": {
+        "diferenciaNeta": 3250.75,
+        "diferenciaAbsoluta": 3250.75,
+        "toleranciaPermitida": 1.00,
+        "excedeTolerancia": true,
+        "motivoPrincipal": "Comision y cheque pendientes"
+      },
+      "estadoConciliacion": {
+        "codigo": "NO_CONCILIADA",
+        "descripcion": "Diferencia excede tolerancia",
+        "severidad": "ALTA",
+        "requiereRevision": true
+      },
+      "trazabilidad": {
+        "hashCuenta": "c912g2h4edd05b3f9g6e8c02e",
+        "registrosFuente": { "glbln": 1, "trans": 312, "trdsc": 18, "ttran": 22 }
+      }
+    },
+    {
+      "cuentaMayor": {
+        "codigoBanco": "01",
+        "codigoSucursal": "002",
+        "codigoMoneda": "USD",
+        "cuentaContable": "12010101",
+        "descripcionCuenta": "CUENTAS POR COBRAR CLIENTES",
+        "naturaleza": "DEUDORA",
+        "nivelCuenta": 4,
+        "centroCosto": "CC003"
+      },
+      "saldos": {
+        "saldoInicial": 450000.00,
+        "debitosPeriodo": 85000.00,
+        "creditosPeriodo": 62000.00,
+        "saldoFinalCalculado": 473000.00,
+        "saldoFinalFuente": 473000.00,
+        "saldoFinalConciliado": 473000.00
+      },
+      "resumenMovimientos": {
+        "cantidadMovimientos": 156,
+        "primerMovimiento": "2026-05-01T08:30:00",
+        "ultimoMovimiento": "2026-05-19T16:20:10"
+      },
+      "partidasConciliatorias": [],
+      "diferencias": {
+        "diferenciaNeta": 0.00,
+        "diferenciaAbsoluta": 0.00,
+        "toleranciaPermitida": 1.00,
+        "excedeTolerancia": false,
+        "motivoPrincipal": ""
+      },
+      "estadoConciliacion": {
+        "codigo": "CONCILIADA",
+        "descripcion": "Cuenta conciliada sin diferencias",
+        "severidad": "BAJA",
+        "requiereRevision": false
+      },
+      "trazabilidad": {
+        "hashCuenta": "d045h3i5fee16c4g0h7f9d13f",
+        "registrosFuente": { "glbln": 1, "trans": 156, "trdsc": 12, "ttran": 15 }
+      }
+    },
+    {
+      "cuentaMayor": {
+        "codigoBanco": "01",
+        "codigoSucursal": "002",
+        "codigoMoneda": "USD",
+        "cuentaContable": "15010101",
+        "descripcionCuenta": "INVENTARIO MERCANCIAS",
+        "naturaleza": "DEUDORA",
+        "nivelCuenta": 4,
+        "centroCosto": "CC004"
+      },
+      "saldos": {
+        "saldoInicial": 1200000.00,
+        "debitosPeriodo": 180000.00,
+        "creditosPeriodo": 95000.00,
+        "saldoFinalCalculado": 1285000.00,
+        "saldoFinalFuente": 1285000.00,
+        "saldoFinalConciliado": 1285000.00
+      },
+      "resumenMovimientos": {
+        "cantidadMovimientos": 88,
+        "primerMovimiento": "2026-05-02T08:00:00",
+        "ultimoMovimiento": "2026-05-18T15:00:00"
+      },
+      "partidasConciliatorias": [],
+      "diferencias": {
+        "diferenciaNeta": 0.00,
+        "diferenciaAbsoluta": 0.00,
+        "toleranciaPermitida": 1.00,
+        "excedeTolerancia": false,
+        "motivoPrincipal": ""
+      },
+      "estadoConciliacion": {
+        "codigo": "CONCILIADA",
+        "descripcion": "Cuenta conciliada sin diferencias",
+        "severidad": "BAJA",
+        "requiereRevision": false
+      },
+      "trazabilidad": {
+        "hashCuenta": "e156i4j6gff27d5h1i8g0e24g",
+        "registrosFuente": { "glbln": 1, "trans": 88, "trdsc": 5, "ttran": 9 }
+      }
+    },
+    {
+      "cuentaMayor": {
+        "codigoBanco": "01",
+        "codigoSucursal": "001",
+        "codigoMoneda": "USD",
+        "cuentaContable": "21010101",
+        "descripcionCuenta": "PROVEEDORES NACIONALES",
+        "naturaleza": "ACREEDORA",
+        "nivelCuenta": 4,
+        "centroCosto": "CC001"
+      },
+      "saldos": {
+        "saldoInicial": 320000.00,
+        "debitosPeriodo": 75000.00,
+        "creditosPeriodo": 110000.00,
+        "saldoFinalCalculado": 355000.00,
+        "saldoFinalFuente": 360500.00,
+        "saldoFinalConciliado": 355000.00
+      },
+      "resumenMovimientos": {
+        "cantidadMovimientos": 67,
+        "primerMovimiento": "2026-05-01T10:00:00",
+        "ultimoMovimiento": "2026-05-19T14:30:00"
+      },
+      "partidasConciliatorias": [
+        {
+          "idPartida": "PC-0020",
+          "tipo": "TRANSITO",
+          "subtipo": "FACTURA_NO_REGISTRADA",
+          "referencia": "FAC-PRV-00912",
+          "fechaPartida": "2026-05-17",
+          "monto": 5500.00,
+          "signo": "CREDITO",
+          "estado": "PENDIENTE",
+          "origen": "TRANS",
+          "observacion": "Factura proveedor pendiente de registro"
+        }
+      ],
+      "diferencias": {
+        "diferenciaNeta": 5500.00,
+        "diferenciaAbsoluta": 5500.00,
+        "toleranciaPermitida": 1.00,
+        "excedeTolerancia": true,
+        "motivoPrincipal": "Factura proveedor no registrada"
+      },
+      "estadoConciliacion": {
+        "codigo": "NO_CONCILIADA",
+        "descripcion": "Diferencia excede tolerancia",
+        "severidad": "CRITICA",
+        "requiereRevision": true
+      },
+      "trazabilidad": {
+        "hashCuenta": "f267j5k7hgg38e6i2j9h1f35h",
+        "registrosFuente": { "glbln": 1, "trans": 67, "trdsc": 8, "ttran": 11 }
+      }
+    },
+    {
+      "cuentaMayor": {
+        "codigoBanco": "01",
+        "codigoSucursal": "001",
+        "codigoMoneda": "USD",
+        "cuentaContable": "21020101",
+        "descripcionCuenta": "ACREEDORES VARIOS",
+        "naturaleza": "ACREEDORA",
+        "nivelCuenta": 4,
+        "centroCosto": "CC001"
+      },
+      "saldos": {
+        "saldoInicial": 45000.00,
+        "debitosPeriodo": 15000.00,
+        "creditosPeriodo": 8000.00,
+        "saldoFinalCalculado": 38000.00,
+        "saldoFinalFuente": 38000.00,
+        "saldoFinalConciliado": 38000.00
+      },
+      "resumenMovimientos": {
+        "cantidadMovimientos": 23,
+        "primerMovimiento": "2026-05-03T09:00:00",
+        "ultimoMovimiento": "2026-05-16T11:00:00"
+      },
+      "partidasConciliatorias": [],
+      "diferencias": {
+        "diferenciaNeta": 0.00,
+        "diferenciaAbsoluta": 0.00,
+        "toleranciaPermitida": 1.00,
+        "excedeTolerancia": false,
+        "motivoPrincipal": ""
+      },
+      "estadoConciliacion": {
+        "codigo": "CONCILIADA",
+        "descripcion": "Cuenta conciliada sin diferencias",
+        "severidad": "BAJA",
+        "requiereRevision": false
+      },
+      "trazabilidad": {
+        "hashCuenta": "g378k6l8ihh49f7j3k0i2g46i",
+        "registrosFuente": { "glbln": 1, "trans": 23, "trdsc": 2, "ttran": 4 }
+      }
+    }
+  ],
+  "controlTotales": {
+    "totalCuentasProcesadas": 7,
+    "totalCuentasConciliadas": 4,
+    "totalCuentasConDiferencia": 3,
+    "sumatoriaSaldoFinalFuente": 3257751.25,
+    "sumatoriaSaldoFinalConciliado": 3249000.00,
+    "sumatoriaDiferenciaNeta": 8751.25
+  },
+  "incidentes": [
+    {
+      "codigo": "WARN-GL-002",
+      "tipo": "VALIDACION",
+      "cuentaContable": "11010101",
+      "mensaje": "Diferencia menor dentro de tolerancia",
+      "severidad": "BAJA"
+    },
+    {
+      "codigo": "ERR-GL-015",
+      "tipo": "DATOS",
+      "cuentaContable": "11020101",
+      "mensaje": "Diferencia excede tolerancia permitida — requiere accion inmediata",
+      "severidad": "ALTA"
+    },
+    {
+      "codigo": "ERR-GL-031",
+      "tipo": "VALIDACION",
+      "cuentaContable": "21010101",
+      "mensaje": "Factura de proveedor sin registrar — diferencia critica detectada",
+      "severidad": "CRITICA"
+    }
+  ]
+}

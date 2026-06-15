@@ -1,0 +1,250 @@
+<mat-toolbar color="primary" class="toolbar-sticky">
+  <span>Dashboard Conciliación GLBLN</span>
+  @if (dashboard) {
+    <span class="spacer"></span>
+    <span class="toolbar-info">ID: {{ dashboard.ejecucion.idEjecucion }}</span>
+    <span class="toolbar-info">Corte: {{ dashboard.ejecucion.fechaProceso }}</span>
+    <span class="estado-chip" [class.estado-ok]="dashboard.ejecucion.estadoEjecucion === 'FINALIZADO'"
+          [class.estado-err]="dashboard.ejecucion.estadoEjecucion !== 'FINALIZADO'">
+      {{ dashboard.ejecucion.estadoEjecucion }}
+    </span>
+    <span class="toolbar-info">{{ dashboard.ejecucion.ambiente }}</span>
+  }
+  <span class="spacer"></span>
+  <button mat-icon-button (click)="auth.logout()" aria-label="Cerrar sesión" matTooltip="Cerrar sesión">
+    <mat-icon>logout</mat-icon>
+  </button>
+</mat-toolbar>
+
+<!-- Filtros -->
+<div class="filtros-bar">
+  <mat-form-field appearance="outline" class="filtro-field">
+    <mat-label>Banco</mat-label>
+    <input matInput [(ngModel)]="filtros.banco" aria-label="Filtrar por banco">
+  </mat-form-field>
+  <mat-form-field appearance="outline" class="filtro-field">
+    <mat-label>Sucursal</mat-label>
+    <input matInput [(ngModel)]="filtros.sucursal" aria-label="Filtrar por sucursal">
+  </mat-form-field>
+  <mat-form-field appearance="outline" class="filtro-field">
+    <mat-label>Moneda</mat-label>
+    <input matInput [(ngModel)]="filtros.moneda" aria-label="Filtrar por moneda">
+  </mat-form-field>
+  <mat-form-field appearance="outline" class="filtro-field">
+    <mat-label>Estado</mat-label>
+    <mat-select [(ngModel)]="filtros.estado" aria-label="Filtrar por estado">
+      <mat-option value="">Todos</mat-option>
+      @for (e of estadosFiltro; track e) { <mat-option [value]="e">{{ e }}</mat-option> }
+    </mat-select>
+  </mat-form-field>
+  <mat-form-field appearance="outline" class="filtro-field">
+    <mat-label>Severidad</mat-label>
+    <mat-select [(ngModel)]="filtros.severidad" aria-label="Filtrar por severidad">
+      <mat-option value="">Todas</mat-option>
+      @for (s of severidadesFiltro; track s) { <mat-option [value]="s">{{ s }}</mat-option> }
+    </mat-select>
+  </mat-form-field>
+  <mat-form-field appearance="outline" class="filtro-field">
+    <mat-label>Cuenta</mat-label>
+    <input matInput [(ngModel)]="filtros.cuenta" aria-label="Buscar por cuenta contable">
+    <mat-icon matSuffix>search</mat-icon>
+  </mat-form-field>
+  <button mat-raised-button color="primary" (click)="aplicarFiltros()" aria-label="Aplicar filtros">
+    <mat-icon>filter_list</mat-icon> Filtrar
+  </button>
+  <button mat-stroked-button (click)="limpiarFiltros()" aria-label="Limpiar filtros">
+    <mat-icon>clear</mat-icon> Limpiar
+  </button>
+</div>
+
+<!-- KPIs -->
+@if (dashboard) {
+  <div class="kpis-row">
+    <mat-card class="kpi-card" (click)="limpiarFiltros()" role="button" tabindex="0" aria-label="Total cuentas procesadas">
+      <mat-card-content>
+        <div class="kpi-valor">{{ dashboard.kpis.totalCuentasProcesadas }}</div>
+        <div class="kpi-label">Cuentas Procesadas</div>
+      </mat-card-content>
+    </mat-card>
+    <mat-card class="kpi-card kpi-verde" (click)="store.aplicarFiltros({ estado: 'CONCILIADA' })" role="button" tabindex="0" aria-label="Cuentas conciliadas">
+      <mat-card-content>
+        <div class="kpi-valor">{{ dashboard.kpis.totalCuentasConciliadas }}</div>
+        <div class="kpi-label">Conciliadas</div>
+      </mat-card-content>
+    </mat-card>
+    <mat-card class="kpi-card kpi-rojo" (click)="store.aplicarFiltros({ estado: 'NO_CONCILIADA' })" role="button" tabindex="0" aria-label="Cuentas con diferencia">
+      <mat-card-content>
+        <div class="kpi-valor">{{ dashboard.kpis.totalCuentasConDiferencia }}</div>
+        <div class="kpi-label">Con Diferencia</div>
+      </mat-card-content>
+    </mat-card>
+    <mat-card class="kpi-card kpi-amarillo">
+      <mat-card-content>
+        <div class="kpi-valor">{{ dashboard.kpis.sumatoriaDiferenciaNeta | number:'1.2-2' }}</div>
+        <div class="kpi-label">Diferencia Neta Total</div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Gráficas -->
+  <div class="graficas-row">
+    <mat-card class="grafica-card">
+      <mat-card-header><mat-card-title>Estados de Conciliación</mat-card-title></mat-card-header>
+      <mat-card-content>
+        <canvas #pieCanvas aria-label="Gráfica de distribución de estados de conciliación" role="img"></canvas>
+      </mat-card-content>
+    </mat-card>
+    <mat-card class="grafica-card">
+      <mat-card-header><mat-card-title>Top 10 Diferencias</mat-card-title></mat-card-header>
+      <mat-card-content>
+        <canvas #barCanvas aria-label="Gráfica de top cuentas con mayor diferencia" role="img"></canvas>
+      </mat-card-content>
+    </mat-card>
+    <mat-card class="grafica-card">
+      <mat-card-header><mat-card-title>Saldo Fuente vs Conciliado</mat-card-title></mat-card-header>
+      <mat-card-content>
+        <canvas #compareCanvas aria-label="Gráfica comparativa saldo fuente vs conciliado" role="img"></canvas>
+      </mat-card-content>
+    </mat-card>
+  </div>
+}
+
+<!-- Tabla de cuentas -->
+<mat-card class="tabla-card">
+  <mat-card-header>
+    <mat-card-title>Cuentas Contables</mat-card-title>
+    <span class="spacer"></span>
+    <button mat-stroked-button (click)="exportarCSV()" aria-label="Exportar CSV">
+      <mat-icon>download</mat-icon> Exportar CSV
+    </button>
+  </mat-card-header>
+  <mat-card-content>
+    @if (cargando) {
+      <p>Cargando datos...</p>
+    } @else {
+      <div class="table-responsive">
+        <table mat-table [dataSource]="cuentas" class="tabla-cuentas">
+          <ng-container matColumnDef="cuentaContable">
+            <th mat-header-cell *matHeaderCellDef>Cuenta</th>
+            <td mat-cell *matCellDef="let c">{{ c.cuentaContable }}</td>
+          </ng-container>
+          <ng-container matColumnDef="descripcionCuenta">
+            <th mat-header-cell *matHeaderCellDef>Descripción</th>
+            <td mat-cell *matCellDef="let c">{{ c.descripcionCuenta }}</td>
+          </ng-container>
+          <ng-container matColumnDef="saldoFinalFuente">
+            <th mat-header-cell *matHeaderCellDef>Saldo Fuente</th>
+            <td mat-cell *matCellDef="let c">{{ c.saldoFinalFuente | number:'1.2-2' }}</td>
+          </ng-container>
+          <ng-container matColumnDef="saldoFinalConciliado">
+            <th mat-header-cell *matHeaderCellDef>Saldo Conciliado</th>
+            <td mat-cell *matCellDef="let c">{{ c.saldoFinalConciliado | number:'1.2-2' }}</td>
+          </ng-container>
+          <ng-container matColumnDef="diferenciaNeta">
+            <th mat-header-cell *matHeaderCellDef>Diferencia</th>
+            <td mat-cell *matCellDef="let c" [style.color]="c.excedeTolerancia ? '#d32f2f' : 'inherit'">
+              {{ c.diferenciaNeta | number:'1.2-2' }}
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="estadoCodigo">
+            <th mat-header-cell *matHeaderCellDef>Estado</th>
+            <td mat-cell *matCellDef="let c">
+              <mat-chip [color]="colorEstado(c.estadoCodigo)" highlighted [attr.aria-label]="'Estado: ' + c.estadoDescripcion">
+                {{ c.estadoCodigo }}
+              </mat-chip>
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="severidad">
+            <th mat-header-cell *matHeaderCellDef>Severidad</th>
+            <td mat-cell *matCellDef="let c">
+              <span [style.color]="colorSeveridad(c.severidad)" [attr.aria-label]="'Severidad: ' + c.severidad">
+                ● {{ c.severidad }}
+              </span>
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="acciones">
+            <th mat-header-cell *matHeaderCellDef>Detalle</th>
+            <td mat-cell *matCellDef="let c">
+              <button mat-icon-button (click)="verDetalle(c)" [attr.aria-label]="'Ver detalle de cuenta ' + c.cuentaContable" matTooltip="Ver detalle">
+                <mat-icon>open_in_new</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+          <tr mat-header-row *matHeaderRowDef="columnaTabla"></tr>
+          <tr mat-row *matRowDef="let row; columns: columnaTabla;" [class.fila-diferencia]="row.excedeTolerancia"></tr>
+        </table>
+      </div>
+      <mat-paginator [length]="totalCuentas" [pageSize]="tamanioPagina" [pageSizeOptions]="[10,20,50]"
+                     (page)="alCambiarPagina($event)" aria-label="Paginación de cuentas"></mat-paginator>
+    }
+  </mat-card-content>
+</mat-card>
+
+<!-- Panel Detalle -->
+@if (cuentaSeleccionada) {
+  <div class="detalle-overlay" role="dialog" aria-modal="true" [attr.aria-label]="'Detalle de cuenta ' + cuentaSeleccionada.cuentaContable">
+    <mat-card class="detalle-panel">
+      <mat-card-header>
+        <mat-card-title>{{ cuentaSeleccionada.cuentaContable }} — {{ cuentaSeleccionada.descripcionCuenta }}</mat-card-title>
+        <span class="spacer"></span>
+        <button mat-icon-button (click)="cerrarDetalle()" aria-label="Cerrar detalle"><mat-icon>close</mat-icon></button>
+      </mat-card-header>
+      <mat-card-content>
+        <mat-tab-group>
+          <mat-tab label="Resumen">
+            <div class="detalle-grid">
+              <div><strong>Saldo Inicial:</strong> {{ cuentaSeleccionada.saldoInicial | number:'1.2-2' }}</div>
+              <div><strong>Débitos:</strong> {{ cuentaSeleccionada.debitosPeriodo | number:'1.2-2' }}</div>
+              <div><strong>Créditos:</strong> {{ cuentaSeleccionada.creditosPeriodo | number:'1.2-2' }}</div>
+              <div><strong>Saldo Calculado:</strong> {{ cuentaSeleccionada.saldoFinalCalculado | number:'1.2-2' }}</div>
+              <div><strong>Saldo Fuente:</strong> {{ cuentaSeleccionada.saldoFinalFuente | number:'1.2-2' }}</div>
+              <div><strong>Saldo Conciliado:</strong> {{ cuentaSeleccionada.saldoFinalConciliado | number:'1.2-2' }}</div>
+              <div><strong>Diferencia Neta:</strong> {{ cuentaSeleccionada.diferenciaNeta | number:'1.2-2' }}</div>
+              <div><strong>Tolerancia:</strong> {{ cuentaSeleccionada.toleranciaPermitida | number:'1.2-2' }}</div>
+              <div><strong>Excede tolerancia:</strong> {{ cuentaSeleccionada.excedeTolerancia ? 'Sí' : 'No' }}</div>
+              <div><strong>Movimientos:</strong> {{ cuentaSeleccionada.cantidadMovimientos }}</div>
+              <div><strong>Motivo diferencia:</strong> {{ cuentaSeleccionada.diferenciaMotivoPrincipal }}</div>
+            </div>
+          </mat-tab>
+          <mat-tab label="Partidas ({{ cuentaSeleccionada.partidasConciliatorias?.length ?? 0 }})">
+            @if (cuentaSeleccionada.partidasConciliatorias?.length) {
+              <table mat-table [dataSource]="cuentaSeleccionada.partidasConciliatorias" class="tabla-partidas">
+                <ng-container matColumnDef="idPartida"><th mat-header-cell *matHeaderCellDef>ID</th><td mat-cell *matCellDef="let p">{{ p.idPartida }}</td></ng-container>
+                <ng-container matColumnDef="tipo"><th mat-header-cell *matHeaderCellDef>Tipo</th><td mat-cell *matCellDef="let p">{{ p.tipo }}</td></ng-container>
+                <ng-container matColumnDef="monto"><th mat-header-cell *matHeaderCellDef>Monto</th><td mat-cell *matCellDef="let p">{{ p.monto | number:'1.2-2' }}</td></ng-container>
+                <ng-container matColumnDef="estado"><th mat-header-cell *matHeaderCellDef>Estado</th><td mat-cell *matCellDef="let p">{{ p.estado }}</td></ng-container>
+                <ng-container matColumnDef="observacion"><th mat-header-cell *matHeaderCellDef>Observación</th><td mat-cell *matCellDef="let p">{{ p.observacion }}</td></ng-container>
+                <tr mat-header-row *matHeaderRowDef="['idPartida','tipo','monto','estado','observacion']"></tr>
+                <tr mat-row *matRowDef="let row; columns: ['idPartida','tipo','monto','estado','observacion']"></tr>
+              </table>
+            } @else {
+              <p class="sin-datos">Sin partidas conciliatorias.</p>
+            }
+          </mat-tab>
+          <mat-tab label="Incidentes ({{ cuentaSeleccionada.incidentes?.length ?? 0 }})">
+            @if (cuentaSeleccionada.incidentes?.length) {
+              <ul class="incidentes-list">
+                @for (i of cuentaSeleccionada.incidentes; track i.codigo) {
+                  <li [style.color]="colorSeveridad(i.severidad)">
+                    <strong>{{ i.codigo }}</strong> [{{ i.severidad }}]: {{ i.mensaje }}
+                  </li>
+                }
+              </ul>
+            } @else {
+              <p class="sin-datos">Sin incidentes.</p>
+            }
+          </mat-tab>
+          <mat-tab label="Trazabilidad">
+            <div class="detalle-grid">
+              <div><strong>Hash:</strong> <code>{{ cuentaSeleccionada.trazabilidad?.hashCuenta }}</code></div>
+              <div><strong>Registros GLBLN:</strong> {{ cuentaSeleccionada.trazabilidad?.registrosGlbln }}</div>
+              <div><strong>Registros TRANS:</strong> {{ cuentaSeleccionada.trazabilidad?.registrosTrans }}</div>
+              <div><strong>Registros TRDSC:</strong> {{ cuentaSeleccionada.trazabilidad?.registrosTrdsc }}</div>
+              <div><strong>Registros TTRAN:</strong> {{ cuentaSeleccionada.trazabilidad?.registrosTtran }}</div>
+            </div>
+          </mat-tab>
+        </mat-tab-group>
+      </mat-card-content>
+    </mat-card>
+  </div>
+}
